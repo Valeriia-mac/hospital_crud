@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіт</title>
+</head>
+<body>
+    <h1>Усі обстеження</h1>
+    <table border="1">
+        <tr>
+            <th>ПІБ</th>
+            <th>Адреса</th>
+            <th>Дата народження</th>
+            <th>Категорія</th>
+            <th>Діагноз</th>
+            <th>Статус</th>
+            <th>Дата обстеження</th>
+        </tr>
+        {% for e in examinations %}
+        <tr>
+            <td>{{ e.patient.last_name }} {{ e.patient.first_name }} {{ e.patient.middle_name }}</td>
+            <td>{{ e.patient.address }}</td>
+            <td>{{ e.patient.birth_date }}</td>
+            <td>{{ e.category.category_name }}</td>
+            <td>{{ e.diagnosis }}</td>
+            <td>{{ e.status }}</td>
+            <td>{{ e.exam_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">Назад</a>
+</body>
+</html>

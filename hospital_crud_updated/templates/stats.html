@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Звіт по статистиці</h1>
+
+    <h2>Кількість пацієнтів по категоріях</h2>
+    <table border="1">
+        <tr>
+            <th>Категорія</th>
+            <th>Кількість</th>
+        </tr>
+        {% for category, count in categories %}
+        <tr>
+            <td>{{ category }}</td>
+            <td>{{ count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Кількість обстежених хворих за цей місяць: {{ monthly_count }}</h2>
+
+    <h2>Кількість пацієнтів, які вилікувані: {{ recovered_count }}</h2>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна</title>
+</head>
+<body>
+    <h1>Додати дані</h1>
+
+    <h2>Пацієнт</h2>
+    <form method="POST" action="/add_patient">
+        Прізвище: <input type="text" name="last_name"><br>
+        Ім'я: <input type="text" name="first_name"><br>
+        По-батькові: <input type="text" name="middle_name"><br>
+        Дата народження: <input type="date" name="birth_date"><br>
+        Адреса: <input type="text" name="address"><br>
+        <input type="submit" value="Додати">
+    </form>
+
+    <h2>Категорія</h2>
+    <form method="POST" action="/add_category">
+        Назва категорії: <input type="text" name="name"><br>
+        <input type="submit" value="Додати">
+    </form>
+
+    <h2>Обстеження</h2>
+    <form method="POST" action="/add_examination">
+        Пацієнт:
+        <select name="patient_id">
+            {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.last_name }} {{ p.first_name }}</option>
+            {% endfor %}
+        </select><br>
+
+        Категорія:
+        <select name="category_id">
+            {% for c in categories %}
+            <option value="{{ c.category_id }}">{{ c.category_name }}</option>
+            {% endfor %}
+        </select><br>
+
+        Діагноз: <input type="text" name="diagnosis"><br>
+        Статус: <input type="text" name="status"><br>
+        <input type="submit" value="Додати">
+    </form>
+
+    <h2>Перегляд</h2>
+    <a href="/report">Звіт про поточні обстеження</a><br>
+    <a href="/stats">Статистика</a>
+</body>
+</html>
